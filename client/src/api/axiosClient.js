@@ -1,9 +1,10 @@
 import axios from 'axios';
 
-export const API_BASE_URL = '';
+const rawUrl = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+export const API_BASE_URL = rawUrl.replace(/\/api$/, '');
 
 const axiosClient = axios.create({
-  baseURL: '/api',
+  baseURL: API_BASE_URL ? `${API_BASE_URL}/api` : '/api',
 });
 
 axiosClient.interceptors.request.use((config) => {
